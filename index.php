@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <?php
 $features = [
     ["Agenda", "Vista giornaliera, settimanale e mensile con filtri per sede, servizio e operatore."],
@@ -183,6 +184,173 @@ $platforms = ["iOS", "Android", "Web", "Tablet"];
             font-weight: 800;
         }
 
+=======
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionale appuntamenti | Centro di controllo</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f5f7fb;
+            --panel: #ffffff;
+            --ink: #172033;
+            --muted: #62708a;
+            --primary: #2364ff;
+            --primary-dark: #1847b8;
+            --accent: #15c8a5;
+            --line: #dfe6f3;
+            --shadow: 0 24px 60px rgba(23, 32, 51, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #e8f0ff 0, transparent 32rem), var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        header,
+        main,
+        footer {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
+            gap: 48px;
+            align-items: center;
+            padding: 58px 0 76px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #eaf6f4;
+            color: #087260;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.65rem, 6vw, 5.4rem);
+            line-height: 0.96;
+            letter-spacing: -0.07em;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: 1.16rem;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 0 22px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .button.primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 14px 30px rgba(35, 100, 255, 0.25);
+        }
+
+        .button.secondary {
+            background: white;
+            color: var(--primary-dark);
+            border: 1px solid var(--line);
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 34px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+        }
+
+        .sync-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .sync-strip span {
+            padding: 10px;
+            border-radius: 14px;
+            background: #f0f4ff;
+            color: var(--primary-dark);
+            text-align: center;
+            font-weight: 800;
+        }
+
+>>>>>>> Stashed changes
         .screen {
             padding: 20px;
             border-radius: 24px;
@@ -322,12 +490,21 @@ $platforms = ["iOS", "Android", "Web", "Tablet"];
         }
     </style>
 </head>
+<<<<<<< Updated upstream
 <body>
     <header>
         <div class="brand"><span class="brand-mark">✓</span> ControlHub Appuntamenti</div>
         <div class="nav-pill">Sincronizzato su iOS, Android, web e tablet</div>
     </header>
 
+=======
+
+<header>
+        <div class="brand"><span class="brand-mark">✓</span> ControlHub Appuntamenti</div>
+        <div class="nav-pill">Sincronizzato su iOS, Android, web e tablet</div>
+    </header>
+<body>
+>>>>>>> Stashed changes
     <main>
         <section class="hero" aria-labelledby="hero-title">
             <div>
@@ -410,5 +587,9 @@ $platforms = ["iOS", "Android", "Web", "Tablet"];
     <footer>
         <strong>ControlHub Appuntamenti</strong> — applicazione iOS e Android, sito web e pannello desktop sincronizzati.
     </footer>
+<<<<<<< Updated upstream
 </body>
 </html>
+=======
+</body>
+>>>>>>> Stashed changes
