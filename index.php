@@ -1,443 +1,107 @@
 <?php
-require "config.php";
-
-
-if(isset($_GET['data'])){
-
-    $data = $_GET['data'];
-
-}else{
-
-    $data = date("Y-m-d", strtotime("+1 day"));
-
-}
-
-
-// Campo selezionato
-
-if(isset($_GET["campo_id"])){
-
-    $campo_id = $_GET["campo_id"];
-
-}else{
-
-    $campo_id = 1;
-
-}
-
+require_once __DIR__ . "/includes/layout.php";
+page_header("Gestionale appuntamenti", "index.php");
 ?>
-
-<!DOCTYPE html>
-<html lang="it">
-
-<head>
-
-<meta charset="UTF-8">
-<title>Prenota campo</title>
-
-<link rel="stylesheet" href="css/style.css">
-
-</head>
-
-
-<body>
-
-
-<h1>Prenota il campo</h1>
-
-
-<form method="GET">
-
-
-<label>
-Scegli il giorno:
-</label>
-
-
-<input 
-type="date" 
-name="data"
-min="<?php echo date('Y-m-d', strtotime('+1 day')); ?>"
-value="<?php echo $data; ?>"
->
-
-
-<br><br>
-
-
-<label>
-Scegli campo:
-</label>
-
-
-<select name="campo_id" onchange="this.form.submit()">
-
-
-
-<?php
-
-
-$result_campi = $conn->query(
-    "SELECT * FROM campi WHERE attivo=1"
-);
-
-
-
-while($campo = $result_campi->fetch_assoc()){
-
-
-?>
-
-
-<option 
-
-value="<?php echo $campo["id"]; ?>"
-
-<?php
-
-if($campo["id"] == $campo_id){
-
-    echo "selected";
-
-}
-
-?>
-
->
-
-<?php echo $campo["nome"]; ?>
-
-
-</option>
-
-
-<?php
-
-}
-
-?>
-
-
-</select>
-
-
-</form>
-
-
-
-<form>
-
-
-<label>
-Sport:
-</label>
-
-
-<select name="sport" id="sport">
-
-
-<option value="Calcio a 5">
-Calcio a 5
-</option>
-
-
-<option value="Tennis">
-Tennis
-</option>
-
-
-<option value="Pallavolo">
-Pallavolo
-</option>
-
-
-</select>
-
-
-
-
-<h2>
-
-Disponibilità del giorno:
-
-<?php echo date("d/m/Y", strtotime($data)); ?>
-
-
-</h2>
-
-
-
-
-<div class="calendario">
-
-
-<?php
-
-
-$ora = strtotime("14:00");
-
-$fine = strtotime("23:00");
-
-
-
-while($ora < $fine){
-
-
-    $inizio = date("H:i",$ora);
-
-
-    $ora += 1800;
-
-
-    $fine_slot = date("H:i",$ora);
-
-
-
-    // Controllo disponibilità del campo selezionato
-
-
-    $sql = "SELECT * FROM prenotazioni 
-
-            WHERE data_prenotazione = '$data'
-
-            AND campo_id = '$campo_id'
-
-            AND ora_inizio < '$fine_slot'
-
-            AND ora_fine > '$inizio'
-
-            AND stato != 'RIFIUTATA'";
-
-
-
-    $result = $conn->query($sql);
-
-
-
-    if($result->num_rows > 0){
-
-
-        $classe = "occupato";
-
-
-    }else{
-
-
-        $classe = "libero";
-
-
-    }
-
-
-
-
-    echo "
-
-    <div class='slot $classe'
-
-    data-inizio='$inizio'
-
-    data-fine='$fine_slot'>
-
-
-    $inizio - $fine_slot
-
-
+<section class="hero" aria-labelledby="hero-title">
+    <div>
+        <span class="eyebrow">Centro di controllo dell'attività</span>
+        <h1 id="hero-title">Gestionale appuntamenti per store, sito web e team.</h1>
+        <p>
+            Una piattaforma unica per gestire agenda, prenotazioni online, clienti, pagamenti e sedi.
+            Ogni modifica fatta da PC, telefono o tablet viene sincronizzata in tempo reale su tutti i dispositivi.
+        </p>
+        <div class="cta-row">
+            <a class="button primary" href="demo.php">Richiedi una demo</a>
+            <a class="button secondary" href="#funzionalita">Scopri le funzionalità</a>
+            <a class="button secondary" href="prezzi.php">Vedi i prezzi</a>
+        </div>
     </div>
 
-
-    ";
-
-
-
-}
-
-
-
-?>
-
-
-</div>
-
-
-
-<button type="button" id="prenotaBtn">
-
-PRENOTA ORA
-
-</button>
-
-
-
-</form>
-
-
-
-
-
-<script>
-
-
-let selezionati = [];
-
-
-
-document.querySelectorAll(".libero").forEach(slot => {
-
-
-slot.addEventListener("click", function(){
-
-
-
-this.classList.toggle("selezionato");
-
-
-
-let inizio = this.dataset.inizio;
-
-let fine = this.dataset.fine;
-
-
-
-
-if(this.classList.contains("selezionato")){
-
-
-selezionati.push({
-
-inizio: inizio,
-fine: fine
-
-});
-
-
-
-selezionati.sort((a,b)=>{
-
-return a.inizio.localeCompare(b.inizio);
-
-});
-
-
-
-for(let i = 1; i < selezionati.length; i++){
-
-
-
-if(selezionati[i-1].fine !== selezionati[i].inizio){
-
-
-alert("Puoi selezionare solo orari consecutivi");
-
-
-this.classList.remove("selezionato");
-
-
-selezionati.splice(i,1);
-
-
-return;
-
-
-}
-
-
-}
-
-
-
-}else{
-
-
-selezionati = selezionati.filter(
-
-s => s.inizio !== inizio
-
-);
-
-
-}
-
-
-
-});
-
-
-
-});
-
-
-
-
-
-document.getElementById("prenotaBtn").addEventListener("click", function(){
-
-
-
-if(selezionati.length === 0){
-
-
-alert("Seleziona almeno un orario");
-
-
-return;
-
-
-}
-
-
-
-localStorage.setItem(
-
-"slot_selezionati",
-
-JSON.stringify(selezionati)
-
-);
-
-
-
-localStorage.setItem(
-
-"data_prenotazione",
-
-"<?php echo $data; ?>"
-
-);
-
-
-
-localStorage.setItem(
-
-"campo_id",
-
-"<?php echo $campo_id; ?>"
-
-);
-
-
-
-localStorage.setItem(
-
-"sport",
-
-document.getElementById("sport").value
-
-);
-
-
-
-window.location.href="prenota.php";
-
-
-
-});
-
-
-
-</script>
-
-
-</body>
-
-</html>
+    <aside class="product-card" aria-label="Anteprima dashboard gestionale">
+        <div class="sync-strip">
+            <?php foreach ($platforms as $platform): ?>
+                <span><?php echo e($platform); ?></span>
+            <?php endforeach; ?>
+        </div>
+        <div class="screen">
+            <div class="screen-top">
+                <strong>Agenda di oggi</strong>
+                <span class="status">Live sync</span>
+            </div>
+            <div class="appointment">
+                <strong>09:30</strong>
+                <span><strong>Maria Rossi</strong>Trattamento premium · Sede Centro</span>
+                <em class="badge">Pagato</em>
+            </div>
+            <div class="appointment">
+                <strong>11:00</strong>
+                <span><strong>Luca Bianchi</strong>Prima visita · Operatore Anna</span>
+                <em class="badge">SMS</em>
+            </div>
+            <div class="appointment">
+                <strong>15:30</strong>
+                <span><strong>Team meeting</strong>Report vendite e occupazione sale</span>
+                <em class="badge">Report</em>
+            </div>
+        </div>
+    </aside>
+</section>
+
+<section class="metric-grid" aria-label="Indicatori principali">
+    <article class="metric"><strong>24/7</strong><span>Prenotazioni online sempre attive</span></article>
+    <article class="metric"><strong>4</strong><span>Superfici sincronizzate: iOS, Android, web e tablet</span></article>
+    <article class="metric"><strong>11</strong><span>Moduli operativi già mappati</span></article>
+    <article class="metric"><strong>∞</strong><span>Sedi e utenti scalabili nel piano Enterprise</span></article>
+</section>
+
+<section id="funzionalita" aria-labelledby="features-title">
+    <div class="section-heading">
+        <h2 id="features-title">Tutto ciò che serve per lavorare senza passaggi manuali.</h2>
+        <p>Moduli integrati per seguire il cliente dal primo contatto al pagamento, con dati sempre aggiornati per ogni membro del team.</p>
+    </div>
+    <div class="features">
+        <?php foreach ($features as [$title, $description, $href]): ?>
+            <a class="feature feature-link" href="<?php echo e($href); ?>">
+                <h3><?php echo e($title); ?></h3>
+                <p><?php echo e($description); ?></p>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<section class="workflow" aria-label="Flusso operativo">
+    <article class="step">
+        <div class="step-number">01</div>
+        <h3>Prenota</h3>
+        <p>Il cliente sceglie slot, servizio e sede dal sito o dall'app, con disponibilità sempre aggiornata.</p>
+    </article>
+    <article class="step">
+        <div class="step-number">02</div>
+        <h3>Gestisci</h3>
+        <p>Il team vede agenda, note, storico e pagamenti da qualunque dispositivo, anche in mobilità.</p>
+    </article>
+    <article class="step">
+        <div class="step-number">03</div>
+        <h3>Cresci</h3>
+        <p>Dashboard e report mostrano risultati, carichi di lavoro e opportunità per ogni sede.</p>
+    </article>
+</section>
+
+<section class="two-column">
+    <article class="panel light">
+        <h2>Pronto per app store e sito web</h2>
+        <p>La struttura copre landing, pagine prodotto, contatti, demo, prezzi, app mobile e aree operative del gestionale.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="app-mobile.php">Scopri l'app</a>
+            <a class="button secondary" href="contatti.php">Contattaci</a>
+        </div>
+    </article>
+    <article class="panel light">
+        <h2>Un unico flusso dati</h2>
+        <p>Clienti, prenotazioni, note, pagamenti, dipendenti e report sono pensati per restare allineati su tutti i dispositivi.</p>
+        <div class="hero-actions">
+            <a class="button secondary" href="dashboard.php">Vai alla dashboard</a>
+        </div>
+    </article>
+</section>
+<?php page_footer(); ?>
