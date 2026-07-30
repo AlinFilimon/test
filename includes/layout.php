@@ -16,6 +16,10 @@ function page_header(string $title, string $activePage = "index.php"): void
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo e($title); ?> | ControlHub Appuntamenti</title>
+    <meta name="description" content="Gestionale appuntamenti sincronizzato per agenda, prenotazioni online, clienti, pagamenti, dashboard, dipendenti e multi-sede.">
+    <meta name="theme-color" content="#2364ff">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -54,9 +58,15 @@ function page_footer(): void
                 <a href="contatti.php">Contatti</a>
                 <a href="demo.php">Richiedi demo</a>
                 <a href="privacy.php">Privacy</a>
+                <a href="termini.php">Termini</a>
             </div>
         </div>
     </footer>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+        }
+    </script>
 </body>
 </html>
     <?php

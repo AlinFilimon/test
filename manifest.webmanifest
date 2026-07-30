@@ -1,0 +1,21 @@
+{
+  "name": "ControlHub Appuntamenti",
+  "short_name": "ControlHub",
+  "description": "Gestionale appuntamenti sincronizzato per agenda, prenotazioni online, clienti, pagamenti, dashboard, dipendenti e multi-sede.",
+  "start_url": "index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2364ff",
+  "lang": "it-IT",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agenda", "url": "agenda.php", "description": "Apri l'agenda appuntamenti" },
+    { "name": "Prenotazioni", "url": "prenotazioni.php", "description": "Gestisci prenotazioni online" },
+    { "name": "Demo", "url": "demo.php", "description": "Richiedi una demo" }
+  ]
+}

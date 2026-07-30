@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/index.php</loc></url>
+  <url><loc>https://example.com/agenda.php</loc></url>
+  <url><loc>https://example.com/prenotazioni.php</loc></url>
+  <url><loc>https://example.com/clienti.php</loc></url>
+  <url><loc>https://example.com/pagamenti.php</loc></url>
+  <url><loc>https://example.com/dashboard.php</loc></url>
+  <url><loc>https://example.com/team-sedi.php</loc></url>
+  <url><loc>https://example.com/app-mobile.php</loc></url>
+  <url><loc>https://example.com/prezzi.php</loc></url>
+  <url><loc>https://example.com/contatti.php</loc></url>
+  <url><loc>https://example.com/demo.php</loc></url>
+  <url><loc>https://example.com/privacy.php</loc></url>
+  <url><loc>https://example.com/termini.php</loc></url>
+</urlset>
